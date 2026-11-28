@@ -170,3 +170,12 @@ bookingForm?.addEventListener("submit", (event) => {
     status.textContent =
       "Your enquiry is ready in WhatsApp. Send the message there to reach Salon A9.";
 });
+
+const backToTop = document.querySelector(".back-to-top");
+const updateBackToTop = () =>
+  backToTop?.classList.toggle("visible", window.scrollY > 420);
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+updateBackToTop();
+backToTop?.addEventListener("click", () =>
+  window.scrollTo({ top: 0, behavior: "smooth" }),
+);
